@@ -128,8 +128,8 @@ gpdma_RequestState_t    Gpdma_Set_XferList_SrcOffset2D      ( volatile gpdma_Xfe
 gpdma_RequestState_t    Gpdma_Get_XferList_SrcOffset2D      ( volatile gpdma_XferList_t * const transferList, gpdma_ChannelType_t channelType, gpdma_ByteCnt_t * const blockOffset, gpdma_ByteCnt_t * const repBlockOffset );
 
 
-gpdma_RequestState_t    Gpdma_Set_XferList_NextXferAddr     ( volatile gpdma_XferList_t * const transferList, gpdma_ChannelType_t channelType, gpdma_DataAddr_t destAddr );
-gpdma_RequestState_t    Gpdma_Get_XferList_NextXferAddr     ( volatile gpdma_XferList_t * const transferList, gpdma_ChannelType_t channelType, gpdma_DataAddr_t * const destAddr );
+gpdma_RequestState_t    Gpdma_Set_XferList_NextXferAddr     ( volatile gpdma_XferList_t * const transferList, gpdma_ChannelType_t channelType, gpdma_DataAddr_t nextAddr );
+gpdma_RequestState_t    Gpdma_Get_XferList_NextXferAddr     ( volatile gpdma_XferList_t * const transferList, gpdma_ChannelType_t channelType, gpdma_DataAddr_t * const nextAddr );
 gpdma_RequestState_t    Gpdma_Get_XferList_LinkReg          ( volatile gpdma_XferList_t * const transferList, gpdma_ChannelType_t channelType, gpdma_XferLinkReg_t * const linkReg );
 
 /*-------------------------- Primitive functionality -------------------------*/
@@ -223,19 +223,19 @@ gpdma_RequestState_t    Gpdma_Set_InterruptInactive           ( gpdma_PeriphId_t
 gpdma_RequestState_t    Gpdma_Set_TransferCompleteIrqActive   ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 gpdma_RequestState_t    Gpdma_Set_TransferCompleteIrqInactive ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 
-gpdma_RequestState_t    Gpdma_Set_TransferCompleteIsrHandler  ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback * const irqHandler );
-gpdma_RequestState_t    Gpdma_Get_TransferCompleteIsrHandler  ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback ** const irqHandler );
+gpdma_RequestState_t    Gpdma_Set_TransferCompleteIsrHandler  ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback_t * const irqHandler );
+gpdma_RequestState_t    Gpdma_Get_TransferCompleteIsrHandler  ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback_t ** const irqHandler );
 
 
 gpdma_RequestState_t    Gpdma_Set_HalfTransferIrqActive       ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 gpdma_RequestState_t    Gpdma_Set_HalfTransferIrqInactive     ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 
-gpdma_RequestState_t    Gpdma_Set_HalfTransferIsrHandler      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback * const irqHandler );
-gpdma_RequestState_t    Gpdma_Get_HalfTransferIsrHandler      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback ** const irqHandler );
+gpdma_RequestState_t    Gpdma_Set_HalfTransferIsrHandler      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback_t * const irqHandler );
+gpdma_RequestState_t    Gpdma_Get_HalfTransferIsrHandler      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback_t ** const irqHandler );
 
 
-gpdma_RequestState_t    Gpdma_Set_ErrorIsrHandler             ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrErrCallback * const irqHandler );
-gpdma_RequestState_t    Gpdma_Get_ErrorIsrHandler             ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrErrCallback ** const irqHandler );
+gpdma_RequestState_t    Gpdma_Set_ErrorIsrHandler             ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrErrCallback_t * const irqHandler );
+gpdma_RequestState_t    Gpdma_Get_ErrorIsrHandler             ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrErrCallback_t ** const irqHandler );
 
 gpdma_RequestState_t    Gpdma_Set_TransferErrorIrqActive      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 gpdma_RequestState_t    Gpdma_Set_TransferErrorIrqInactive    ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );

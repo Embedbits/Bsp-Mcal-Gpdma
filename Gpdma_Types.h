@@ -27,6 +27,9 @@
 /** Maximum count of transfers for single transfer */
 #define GPDMA_MAX_BLOCK_LEN                 ( 0xFFFFu )
 
+/** Count of registers stored in one node of the transfer list */
+#define GPDMA_XFER_LIST_REG_CNT             ( 8u )
+
 /** Maximum repetitions count of transfers for 2D transfers */
 #define GPDMA_MAX_REP_BLOCK_LEN             ( 0x7FFu )
 
@@ -184,6 +187,7 @@ typedef uint16_t gpdma_BlockRep_t;
 /** Enumeration of errors in GPDMA module */
 typedef enum
 {
+    GPDMA_ERROR_NONE          = 0x00, /**< No error                          */
     GPDMA_ERROR_TRANSFER      = 0x01, /**< Error during transfer             */
     GPDMA_ERROR_CONFIG_UPDATE = 0x02, /**< Error during configuration update */
     GPDMA_ERROR_CONFIG_ERROR  = 0x04, /**< Error in transfer configuration   */
@@ -803,11 +807,11 @@ typedef enum
 
 
 /** Interrupt callback function pointer type */
-typedef void ( gpdma_IsrCallback )( void );
+typedef void ( gpdma_IsrCallback_t )( void );
 
 
 /** Error interrupt callback function pointer type */
-typedef void ( gpdma_IsrErrCallback )( gpdma_ErrorMaskId_t );
+typedef void ( gpdma_IsrErrCallback_t )( gpdma_ErrorMaskId_t );
 
 
 /** \brief Internal structure used for list of transfers.
@@ -819,7 +823,7 @@ typedef void ( gpdma_IsrErrCallback )( gpdma_ErrorMaskId_t );
  */
 typedef struct
 {
-    volatile uint32_t Register[ 8u ];
+    volatile uint32_t Register[ GPDMA_XFER_LIST_REG_CNT ];
 }   gpdma_XferList_t;
 
 
@@ -880,9 +884,9 @@ typedef struct
     volatile gpdma_XferList_t  *XferList;            /**< Internally used transfer list. User shall not change the values. Array must be size of \ref TransfersCount and must be static. */
     gpdma_XferListLock_t        TransferLockState;   /**< Transfer list lock mode (specifies if user can add another transfers or not) */
 
-    gpdma_IsrCallback          *TransferCompleteIsr; /**< Transfer complete interrupt service routine. If configured, the IRQ will be activated. */
-    gpdma_IsrCallback          *HalfTransferIsr;     /**< Half transfer complete interrupt service routine. If configured, the IRQ will be activated. */
-    gpdma_IsrErrCallback       *ErrorIsr;            /**< Transfer error interrupt service routine. If configured, the IRQ will be activated. */
+    gpdma_IsrCallback_t        *TransferCompleteIsr; /**< Transfer complete interrupt service routine. If configured, the IRQ will be activated. */
+    gpdma_IsrCallback_t        *HalfTransferIsr;     /**< Half transfer complete interrupt service routine. If configured, the IRQ will be activated. */
+    gpdma_IsrErrCallback_t     *ErrorIsr;            /**< Transfer error interrupt service routine. If configured, the IRQ will be activated. */
     gpdma_ErrorMaskId_t         ErrorMask;           /**< Error activation bit mask. */
 }   gpdma_ConfigStruct_t;
 
