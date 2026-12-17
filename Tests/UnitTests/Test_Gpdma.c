@@ -115,7 +115,7 @@ void setUp( void )
 {
     TEST_ASSERT_EQUAL( REGMEM_REQUEST_OK, RegMem_Reset() );
 
-    utGpdma_ChannelIsr = NULL;
+    utGpdma_ChannelIsr = GPDMA_NULL_PTR;
     utGpdma_TcCnt      = 0u;
     utGpdma_HtCnt      = 0u;
     utGpdma_ErrCnt     = 0u;
@@ -151,12 +151,12 @@ void Ut_Gpdma_Get_ModuleVersion_ReturnsVersion( void )
 /**
  * \brief   Gpdma_Get_DefaultConfig() fills default channel configuration.
  *
- * \details Reads default configuration, then calls the function with NULL.
+ * \details Reads default configuration, then calls the function with GPDMA_NULL_PTR.
  *
  * \par Expected results
  * - GPDMA_REQUEST_OK, GPDMA1, channel 0, list access mode append, no transfer
  *   list, no transfer complete callback.
- * - NULL pointer: GPDMA_REQUEST_ERROR.
+ * - GPDMA_NULL_PTR pointer: GPDMA_REQUEST_ERROR.
  */
 void Ut_Gpdma_Get_DefaultConfig_ReturnsDefaults( void )
 {
@@ -170,7 +170,7 @@ void Ut_Gpdma_Get_DefaultConfig_ReturnsDefaults( void )
     TEST_ASSERT_NULL( config.XferList );
     TEST_ASSERT_NULL( config.TransferCompleteIsr );
 
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_DefaultConfig( NULL ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_DefaultConfig( GPDMA_NULL_PTR ) );
 }
 
 /* ============================ CHANNEL STATE =============================== */
@@ -266,7 +266,7 @@ void Ut_Gpdma_Set_PauseActiveInactive_TogglesSuspendBit( void )
 /**
  * \brief   Channel functions reject invalid arguments.
  *
- * \details Calls channel functions with invalid peripheral, invalid channel, NULL
+ * \details Calls channel functions with invalid peripheral, invalid channel, GPDMA_NULL_PTR
  *          read pointer, invalid priority / data size / direction / trigger type
  *          and burst length 0 and above maximum.
  *
@@ -281,7 +281,7 @@ void Ut_Gpdma_ChannelFunctions_InvalidArgs_ReturnError( void )
 
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_ChannelActive( GPDMA_PERIPH_CNT, GPDMA_CHANNEL_0 ) );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_ChannelActive( GPDMA_PERIPH_1,   GPDMA_CHANNEL_CNT ) );
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_ChannelState( GPDMA_PERIPH_1,    GPDMA_CHANNEL_0, NULL ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_ChannelState( GPDMA_PERIPH_1,    GPDMA_CHANNEL_0, GPDMA_NULL_PTR ) );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_ChannelState( GPDMA_PERIPH_1,    GPDMA_CHANNEL_CNT, &state ) );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_Priority( GPDMA_PERIPH_1,        GPDMA_CHANNEL_0, GPDMA_PRIORITY_CNT ) );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_Priority( GPDMA_PERIPH_1,        GPDMA_CHANNEL_CNT, &prio ) );
@@ -393,11 +393,11 @@ void Ut_Gpdma_Set_BlockRepeatCount_2DOnlyOnChannels12To15( void )
  * \brief   Gpdma_Get_FifoLevel() returns CSR.FIFOL of the channel.
  *
  * \details Presets CSR of channel UT_GPDMA_CH_LINEAR with FIFO level 5 and the TC flag,
- *          reads the level; calls the getter with invalid identifiers and NULL.
+ *          reads the level; calls the getter with invalid identifiers and GPDMA_NULL_PTR.
  *
  * \par Expected results
  * - FIFO level 5 (other CSR bits are not part of the level).
- * - Invalid peripheral / channel, NULL pointer: GPDMA_REQUEST_ERROR.
+ * - Invalid peripheral / channel, GPDMA_NULL_PTR pointer: GPDMA_REQUEST_ERROR.
  */
 void Ut_Gpdma_Get_FifoLevel_ChannelFifo_LevelReturned( void )
 {
@@ -494,16 +494,16 @@ void Ut_Gpdma_IrqActiveInactive_TogglesEnableBits( void )
  * \brief   Callback setters and getters are consistent.
  *
  * \details Sets and reads back transfer complete, half transfer and error callback
- *          of channel 5, then uses invalid channel and NULL read pointer.
+ *          of channel 5, then uses invalid channel and GPDMA_NULL_PTR read pointer.
  *
  * \par Expected results
  * - Read callbacks equal the set ones.
- * - Invalid channel and NULL pointer: GPDMA_REQUEST_ERROR.
+ * - Invalid channel and GPDMA_NULL_PTR pointer: GPDMA_REQUEST_ERROR.
  */
 void Ut_Gpdma_IsrHandlers_SetGet_RoundTrip( void )
 {
-    gpdma_IsrCallback    *callback    = NULL;
-    gpdma_IsrErrCallback *errCallback = NULL;
+    gpdma_IsrCallback_t  *callback    = GPDMA_NULL_PTR;
+    gpdma_IsrErrCallback_t *errCallback = GPDMA_NULL_PTR;
 
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_OK, Gpdma_Set_TransferCompleteIsrHandler( GPDMA_PERIPH_1, GPDMA_CHANNEL_5, Ut_Gpdma_TcCallback ) );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_OK, Gpdma_Get_TransferCompleteIsrHandler( GPDMA_PERIPH_1, GPDMA_CHANNEL_5, &callback ) );
@@ -518,7 +518,7 @@ void Ut_Gpdma_IsrHandlers_SetGet_RoundTrip( void )
     TEST_ASSERT_EQUAL_PTR( Ut_Gpdma_ErrCallback, errCallback );
 
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_TransferCompleteIsrHandler( GPDMA_PERIPH_1, GPDMA_CHANNEL_CNT, Ut_Gpdma_TcCallback ) );
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_TransferCompleteIsrHandler( GPDMA_PERIPH_1, GPDMA_CHANNEL_5, NULL ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_TransferCompleteIsrHandler( GPDMA_PERIPH_1, GPDMA_CHANNEL_5, GPDMA_NULL_PTR ) );
 }
 
 /* =========================== TRANSFER LIST ================================ */
@@ -587,7 +587,9 @@ void Ut_Gpdma_XferList_SrcDataOp_RoundTrip( void )
 void Ut_Gpdma_XferList_DestDataOp_RoundTrip( void )
 {
     UT_GPDMA_LIST_ROUNDTRIP( GPDMA_CHANNEL_LINEAR,    Gpdma_Set_XferList_DestDataOp, Gpdma_Get_XferList_DestDataOp, gpdma_DestDataOp_t, GPDMA_DEST_DATA_BYTE_SWAP );
+    UT_GPDMA_LIST_ROUNDTRIP( GPDMA_CHANNEL_LINEAR,    Gpdma_Set_XferList_DestDataOp, Gpdma_Get_XferList_DestDataOp, gpdma_DestDataOp_t, GPDMA_DEST_DATA_BYTE_2BYTES_SWAP );
     UT_GPDMA_LIST_ROUNDTRIP( GPDMA_CHANNEL_LINEAR_2D, Gpdma_Set_XferList_DestDataOp, Gpdma_Get_XferList_DestDataOp, gpdma_DestDataOp_t, GPDMA_DEST_DATA_BYTE_SWAP );
+    UT_GPDMA_LIST_ROUNDTRIP( GPDMA_CHANNEL_LINEAR_2D, Gpdma_Set_XferList_DestDataOp, Gpdma_Get_XferList_DestDataOp, gpdma_DestDataOp_t, GPDMA_DEST_DATA_BYTE_2BYTES_SWAP );
 }
 
 
@@ -811,8 +813,8 @@ void Ut_Gpdma_XferList_NextXferAddr_RoundTrip( void )
 /**
  * \brief   Transfer list node functions reject invalid arguments.
  *
- * \details Calls source data size setter / getter with NULL node, invalid data
- *          size and NULL read pointer.
+ * \details Calls source data size setter / getter with GPDMA_NULL_PTR node, invalid data
+ *          size and GPDMA_NULL_PTR read pointer.
  *
  * \par Expected results
  * - GPDMA_REQUEST_ERROR is returned in all cases.
@@ -822,10 +824,10 @@ void Ut_Gpdma_XferList_InvalidArgs_ReturnError( void )
     volatile gpdma_XferList_t * const node = REGMEM_SRAM_PTR( volatile gpdma_XferList_t, UT_GPDMA_LIST_OFFSET_A );
     gpdma_DataSize_t dataSize = GPDMA_DATA_SIZE_8BITS;
 
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_XferList_SrcDataSize( NULL, GPDMA_CHANNEL_LINEAR,     GPDMA_DATA_SIZE_8BITS ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_XferList_SrcDataSize( GPDMA_NULL_PTR, GPDMA_CHANNEL_LINEAR,     GPDMA_DATA_SIZE_8BITS ) );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_XferList_SrcDataSize( node, GPDMA_CHANNEL_LINEAR,     GPDMA_DATA_SIZE_CNT ) );
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_SrcDataSize( node, GPDMA_CHANNEL_LINEAR,     NULL ) );
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_SrcDataSize( NULL, GPDMA_CHANNEL_LINEAR,     &dataSize ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_SrcDataSize( node, GPDMA_CHANNEL_LINEAR,     GPDMA_NULL_PTR ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_SrcDataSize( GPDMA_NULL_PTR, GPDMA_CHANNEL_LINEAR,     &dataSize ) );
 }
 
 
@@ -857,7 +859,7 @@ void Ut_Gpdma_XferList_BurstLength_SetGet_RoundTrip( void )
  *
  * \par Expected results
  * - Read event mode equals written one, TCEM holds the LL value of the event.
- * - Invalid event mode and NULL output: GPDMA_REQUEST_ERROR.
+ * - Invalid event mode and GPDMA_NULL_PTR output: GPDMA_REQUEST_ERROR.
  */
 void Ut_Gpdma_XferList_XferCpltEvent_WritesTcemAndRoundTrips( void )
 {
@@ -880,7 +882,7 @@ void Ut_Gpdma_XferList_XferCpltEvent_WritesTcemAndRoundTrips( void )
     }
 
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_XferList_XferCpltEvent( node, GPDMA_CHANNEL_LINEAR, GPDMA_TRANSFER_EVENT_CNT ) );
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_XferCpltEvent( node, GPDMA_CHANNEL_LINEAR, NULL ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_XferCpltEvent( node, GPDMA_CHANNEL_LINEAR, GPDMA_NULL_PTR ) );
 }
 
 
@@ -924,7 +926,7 @@ void Ut_Gpdma_XferList_InvalidChannelType_ReturnsError( void )
  * \par Expected results
  * - 2D node: setters and getters return GPDMA_REQUEST_OK, read offsets equal written ones.
  * - Linear node: GPDMA_REQUEST_OK, read offsets are 0.
- * - NULL node, invalid channel type, NULL outputs: GPDMA_REQUEST_ERROR.
+ * - GPDMA_NULL_PTR node, invalid channel type, GPDMA_NULL_PTR outputs: GPDMA_REQUEST_ERROR.
  */
 void Ut_Gpdma_XferList_Offset2D_RoundTrip( void )
 {
@@ -954,10 +956,10 @@ void Ut_Gpdma_XferList_Offset2D_RoundTrip( void )
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_OK, Gpdma_Set_XferList_SrcOffset2D( node, GPDMA_CHANNEL_LINEAR, 1u, 1u ) );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_OK, Gpdma_Set_XferList_DstOffset2D( node, GPDMA_CHANNEL_LINEAR, 1u, 1u ) );
 
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_XferList_SrcOffset2D( NULL, GPDMA_CHANNEL_LINEAR_2D, 1u, 1u ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_XferList_SrcOffset2D( GPDMA_NULL_PTR, GPDMA_CHANNEL_LINEAR_2D, 1u, 1u ) );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Set_XferList_DstOffset2D( node, GPDMA_CHANNEL_OPTION_CNT, 1u, 1u ) );
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_SrcOffset2D( node, GPDMA_CHANNEL_LINEAR_2D, NULL, &repBlockOffset ) );
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_DstOffset2D( node, GPDMA_CHANNEL_LINEAR_2D, &blockOffset, NULL ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_SrcOffset2D( node, GPDMA_CHANNEL_LINEAR_2D, GPDMA_NULL_PTR, &repBlockOffset ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Get_XferList_DstOffset2D( node, GPDMA_CHANNEL_LINEAR_2D, &blockOffset, GPDMA_NULL_PTR ) );
 }
 
 /* ============================ INITIALIZATION ============================== */
@@ -1002,7 +1004,7 @@ void Ut_Gpdma_Init_SingleTransfer_ConfiguresChannel( void )
 /**
  * \brief   Gpdma_Init() rejects invalid configuration.
  *
- * \details Calls Gpdma_Init() with NULL configuration, without transfer list and
+ * \details Calls Gpdma_Init() with GPDMA_NULL_PTR configuration, without transfer list and
  *          with invalid channel.
  *
  * \par Expected results
@@ -1012,10 +1014,10 @@ void Ut_Gpdma_Init_InvalidConfig_ReturnsErrorWithoutAccess( void )
 {
     gpdma_ConfigStruct_t config;
 
-    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Init( NULL ) );
+    TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Init( GPDMA_NULL_PTR ) );
 
     Ut_Gpdma_Get_Config( &config, UT_GPDMA_CH_LINEAR, UT_GPDMA_LIST_OFFSET_A );
-    config.XferList = NULL;
+    config.XferList = GPDMA_NULL_PTR;
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_ERROR, Gpdma_Init( &config ) );
 
     Ut_Gpdma_Get_Config( &config, UT_GPDMA_CH_LINEAR, UT_GPDMA_LIST_OFFSET_A );
@@ -1192,7 +1194,7 @@ void Ut_Gpdma_Deinit_OtherChannelInUse_KeepsPeripheralClock( void )
 {
     gpdma_ConfigStruct_t configA;
     gpdma_ConfigStruct_t configB;
-    nvic_IsrCallback_t   isrChannelA = NULL;
+    nvic_IsrCallback_t   isrChannelA = GPDMA_NULL_PTR;
 
     Ut_Gpdma_Get_Config( &configA, GPDMA_CHANNEL_2, UT_GPDMA_LIST_OFFSET_A );
     Ut_Gpdma_Get_Config( &configB, GPDMA_CHANNEL_3, UT_GPDMA_LIST_OFFSET_B );
@@ -1238,7 +1240,7 @@ void Ut_Gpdma_Deinit_LastChannel_DisablesPeripheralClock( void )
     Ut_Gpdma_Expect_ClockActivation( RCC_FUNCTION_INACTIVE );
     TEST_ASSERT_EQUAL( GPDMA_REQUEST_OK, Gpdma_Init( &config ) );
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPDMA1, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPDMA1, GPDMA_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &clockActive );
     Rcc_Set_PeriphInactive_ExpectAndReturn( RCC_PERIPH_GPDMA1, RCC_REQUEST_OK );
@@ -1351,7 +1353,7 @@ static void Ut_Gpdma_Expect_ClockActivation( rcc_FunctionState_t clockState )
 
     state = clockState;
 
-    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPDMA1, NULL, RCC_REQUEST_OK );
+    Rcc_Get_PeriphState_ExpectAndReturn( RCC_PERIPH_GPDMA1, GPDMA_NULL_PTR, RCC_REQUEST_OK );
     Rcc_Get_PeriphState_IgnoreArg_funcState();
     Rcc_Get_PeriphState_ReturnThruPtr_funcState( &state );
 

@@ -223,19 +223,19 @@ gpdma_RequestState_t    Gpdma_Set_InterruptInactive           ( gpdma_PeriphId_t
 gpdma_RequestState_t    Gpdma_Set_TransferCompleteIrqActive   ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 gpdma_RequestState_t    Gpdma_Set_TransferCompleteIrqInactive ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 
-gpdma_RequestState_t    Gpdma_Set_TransferCompleteIsrHandler  ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback * const irqHandler );
-gpdma_RequestState_t    Gpdma_Get_TransferCompleteIsrHandler  ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback ** const irqHandler );
+gpdma_RequestState_t    Gpdma_Set_TransferCompleteIsrHandler  ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback_t * const irqHandler );
+gpdma_RequestState_t    Gpdma_Get_TransferCompleteIsrHandler  ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback_t ** const irqHandler );
 
 
 gpdma_RequestState_t    Gpdma_Set_HalfTransferIrqActive       ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 gpdma_RequestState_t    Gpdma_Set_HalfTransferIrqInactive     ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 
-gpdma_RequestState_t    Gpdma_Set_HalfTransferIsrHandler      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback * const irqHandler );
-gpdma_RequestState_t    Gpdma_Get_HalfTransferIsrHandler      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback ** const irqHandler );
+gpdma_RequestState_t    Gpdma_Set_HalfTransferIsrHandler      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback_t * const irqHandler );
+gpdma_RequestState_t    Gpdma_Get_HalfTransferIsrHandler      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrCallback_t ** const irqHandler );
 
 
-gpdma_RequestState_t    Gpdma_Set_ErrorIsrHandler             ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrErrCallback * const irqHandler );
-gpdma_RequestState_t    Gpdma_Get_ErrorIsrHandler             ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrErrCallback ** const irqHandler );
+gpdma_RequestState_t    Gpdma_Set_ErrorIsrHandler             ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrErrCallback_t * const irqHandler );
+gpdma_RequestState_t    Gpdma_Get_ErrorIsrHandler             ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId, gpdma_IsrErrCallback_t ** const irqHandler );
 
 gpdma_RequestState_t    Gpdma_Set_TransferErrorIrqActive      ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
 gpdma_RequestState_t    Gpdma_Set_TransferErrorIrqInactive    ( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId );
