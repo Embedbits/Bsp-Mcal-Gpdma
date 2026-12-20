@@ -77,7 +77,7 @@
  * \param transferConfig [in]: Array of user transfer configurations (size \p transferCount).
  * \param transferCount  [in]: Count of transfer configurations.
  * \param channelType    [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param transferList  [out]: Transfer list (array of \p transferCount nodes) to be generated. Must not be NULL.
+ * \param transferList  [out]: Transfer list (array of \p transferCount nodes) to be generated. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -436,7 +436,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_SrcPort( volatile gpdma_XferList_t * con
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param sourcePort  [out]: Pointer to store source allocated port. Must not be NULL.
+ * \param sourcePort  [out]: Pointer to store source allocated port. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -545,7 +545,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_DestPort( volatile gpdma_XferList_t * co
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param destPort    [out]: Pointer to store destination allocated port. Must not be NULL.
+ * \param destPort    [out]: Pointer to store destination allocated port. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -647,7 +647,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_SrcDataSize( volatile gpdma_XferList_t *
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param srcDataSize [out]: Pointer to store source data width. Must not be NULL.
+ * \param srcDataSize [out]: Pointer to store source data width. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -753,7 +753,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_DestDataSize( volatile gpdma_XferList_t 
  *
  * \param transferList  [in]: Transfer list node.
  * \param channelType   [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param destDataSize [out]: Pointer to store destination data width. Must not be NULL.
+ * \param destDataSize [out]: Pointer to store destination data width. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -855,7 +855,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_SrcDataOp( volatile gpdma_XferList_t * c
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param srcDataOp   [out]: Pointer to store source data handling operation. Must not be NULL.
+ * \param srcDataOp   [out]: Pointer to store source data handling operation. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -933,7 +933,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_DestDataOp( volatile gpdma_XferList_t * 
         }
         else
         {
-            regVal = LL_DMA_DEST_BYTE_EXCHANGE | LL_DMA_DEST_BYTE_EXCHANGE;
+            regVal = LL_DMA_DEST_BYTE_EXCHANGE | LL_DMA_DEST_HALFWORD_EXCHANGE;
         }
 
         if( GPDMA_CHANNEL_LINEAR_2D == channelType )
@@ -961,7 +961,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_DestDataOp( volatile gpdma_XferList_t * 
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param destDataOp  [out]: Pointer to store destination data handling operation. Must not be NULL.
+ * \param destDataOp  [out]: Pointer to store destination data handling operation. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1063,7 +1063,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_SrcBurstLen( volatile gpdma_XferList_t *
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param srcBurstLen [out]: Pointer to store source burst length (1 - 64). Must not be NULL.
+ * \param srcBurstLen [out]: Pointer to store source burst length (1 - 64). Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1144,7 +1144,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_DestBurstLen( volatile gpdma_XferList_t 
  *
  * \param transferList  [in]: Transfer list node.
  * \param channelType   [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param destBurstLen [out]: Pointer to store destination burst length (1 - 64). Must not be NULL.
+ * \param destBurstLen [out]: Pointer to store destination burst length (1 - 64). Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1235,7 +1235,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_SrcAddrMode( volatile gpdma_XferList_t *
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param srcAddrMode [out]: Pointer to store source address mode. Must not be NULL.
+ * \param srcAddrMode [out]: Pointer to store source address mode. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1332,7 +1332,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_DestAddrMode( volatile gpdma_XferList_t 
  *
  * \param transferList  [in]: Transfer list node.
  * \param channelType   [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param destAddrMode [out]: Pointer to store destination address mode. Must not be NULL.
+ * \param destAddrMode [out]: Pointer to store destination address mode. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1440,7 +1440,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_XferCpltEvent( volatile gpdma_XferList_t
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param eventId     [out]: Pointer to store transfer complete event mode. Must not be NULL.
+ * \param eventId     [out]: Pointer to store transfer complete event mode. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1550,7 +1550,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_TriggerType( volatile gpdma_XferList_t *
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param triggerType [out]: Pointer to store trigger type. Must not be NULL.
+ * \param triggerType [out]: Pointer to store trigger type. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1640,7 +1640,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_TriggerSrc( volatile gpdma_XferList_t * 
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param triggerSrc  [out]: Pointer to store trigger source. Must not be NULL.
+ * \param triggerSrc  [out]: Pointer to store trigger source. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1735,7 +1735,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_TriggerMode( volatile gpdma_XferList_t *
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param triggerMode [out]: Pointer to store trigger mode. Must not be NULL.
+ * \param triggerMode [out]: Pointer to store trigger mode. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1841,7 +1841,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_RequestMode( volatile gpdma_XferList_t *
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param requestMode [out]: Pointer to store peripheral request mode. Must not be NULL.
+ * \param requestMode [out]: Pointer to store peripheral request mode. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -1942,7 +1942,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_Direction( volatile gpdma_XferList_t * c
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param direction   [out]: Pointer to store transfer direction (used for \ref GPDMA_PORT_DEFAULT resolution). Must not be NULL.
+ * \param direction   [out]: Pointer to store transfer direction (used for \ref GPDMA_PORT_DEFAULT resolution). Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -2032,7 +2032,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_RequestSrc( volatile gpdma_XferList_t * 
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param requestSrc  [out]: Pointer to store peripheral request source. Must not be NULL.
+ * \param requestSrc  [out]: Pointer to store peripheral request source. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -2108,7 +2108,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_BlockSize( volatile gpdma_XferList_t * c
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param blockSize   [out]: Pointer to store block size in bytes. Must not be NULL.
+ * \param blockSize   [out]: Pointer to store block size in bytes. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -2184,7 +2184,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_BlockRepeatCnt( volatile gpdma_XferList_
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param blockRepCnt [out]: Pointer to store block repeat count. Must not be NULL.
+ * \param blockRepCnt [out]: Pointer to store block repeat count. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -2259,7 +2259,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_SrcAddr( volatile gpdma_XferList_t * con
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param sourceAddr  [out]: Pointer to store source address. Must not be NULL.
+ * \param sourceAddr  [out]: Pointer to store source address. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -2334,7 +2334,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_DestAddr( volatile gpdma_XferList_t * co
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param destAddr    [out]: Pointer to store destination address. Must not be NULL.
+ * \param destAddr    [out]: Pointer to store destination address. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -2414,8 +2414,8 @@ gpdma_RequestState_t Gpdma_Set_XferList_DstOffset2D( volatile gpdma_XferList_t *
  *
  * \param transferList    [in]: Transfer list node.
  * \param channelType     [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param blockOffset    [out]: Pointer to store block offset in bytes. Must not be NULL.
- * \param repBlockOffset [out]: Pointer to store repeated block offset in bytes. Must not be NULL.
+ * \param blockOffset    [out]: Pointer to store block offset in bytes. Must not be GPDMA_NULL_PTR.
+ * \param repBlockOffset [out]: Pointer to store repeated block offset in bytes. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -2500,8 +2500,8 @@ gpdma_RequestState_t Gpdma_Set_XferList_SrcOffset2D( volatile gpdma_XferList_t *
  *
  * \param transferList    [in]: Transfer list node.
  * \param channelType     [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param blockOffset    [out]: Pointer to store block offset in bytes. Must not be NULL.
- * \param repBlockOffset [out]: Pointer to store repeated block offset in bytes. Must not be NULL.
+ * \param blockOffset    [out]: Pointer to store block offset in bytes. Must not be GPDMA_NULL_PTR.
+ * \param repBlockOffset [out]: Pointer to store repeated block offset in bytes. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -2544,22 +2544,22 @@ gpdma_RequestState_t Gpdma_Get_XferList_SrcOffset2D( volatile gpdma_XferList_t *
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param nextAddr     [in]: Address of the next node (0 - last node), 32-bit aligned.
+ * \param destAddr     [in]: Address of the next node (0 - last node), 32-bit aligned.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
  */
 gpdma_RequestState_t Gpdma_Set_XferList_NextXferAddr( volatile gpdma_XferList_t * const transferList,
                                                       gpdma_ChannelType_t channelType,
-                                                      gpdma_DataAddr_t nextAddr )
+                                                      gpdma_DataAddr_t destAddr )
 {
     gpdma_RequestState_t status = GPDMA_REQUEST_ERROR;
 
     if( ( GPDMA_NULL_PTR != transferList                                     ) &&
         ( GPDMA_CHANNEL_OPTION_CNT >  channelType  ) &&
-        ( 0u             == ( nextAddr & GPDMA_TRANSFER_LIST_ADDR_ALIGN_MASK ) )    )
+        ( 0u             == ( destAddr & GPDMA_TRANSFER_LIST_ADDR_ALIGN_MASK ) )    )
     {
-        if( 0u == nextAddr )
+        if( 0u == destAddr )
         {
             /* Last node - update flags and link address must be all zero,
              * otherwise the channel loads the next node from list offset 0 */
@@ -2576,7 +2576,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_NextXferAddr( volatile gpdma_XferList_t 
         {
             uint32_t regUpdateMask = LL_DMA_UPDATE_CTR1 | LL_DMA_UPDATE_CTR2 | LL_DMA_UPDATE_CBR1 | LL_DMA_UPDATE_CSAR | LL_DMA_UPDATE_CDAR | LL_DMA_UPDATE_CTR3 | LL_DMA_UPDATE_CBR2 | LL_DMA_UPDATE_CLLR;
 
-            uint32_t destAddrOffset = nextAddr & DMA_CLLR_LA_Msk;
+            uint32_t destAddrOffset = destAddr & DMA_CLLR_LA_Msk;
 
             MODIFY_REG( transferList->Register[ GPDMA_TRANSFER_LIST_2D_MODE_REG_LLR ],
                         DMA_CLLR_LA_Msk  |
@@ -2594,7 +2594,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_NextXferAddr( volatile gpdma_XferList_t 
         {
             uint32_t regUpdateMask = LL_DMA_UPDATE_CTR1 | LL_DMA_UPDATE_CTR2 | LL_DMA_UPDATE_CBR1 | LL_DMA_UPDATE_CSAR | LL_DMA_UPDATE_CDAR | LL_DMA_UPDATE_CLLR;
 
-            uint32_t destAddrOffset = nextAddr & DMA_CLLR_LA_Msk;
+            uint32_t destAddrOffset = destAddr & DMA_CLLR_LA_Msk;
 
             MODIFY_REG( transferList->Register[ GPDMA_TRANSFER_LIST_LINEAR_MODE_REG_LLR ],
                         DMA_CLLR_LA_Msk  |
@@ -2623,7 +2623,7 @@ gpdma_RequestState_t Gpdma_Set_XferList_NextXferAddr( volatile gpdma_XferList_t 
  *
  * \param transferList [in]: Transfer list node.
  * \param channelType  [in]: Type of the channel the transfer list belongs to, value from \ref gpdma_ChannelType_t.
- * \param destAddr    [out]: Pointer to store address of the next node (0 - last node). Must not be NULL.
+ * \param destAddr    [out]: Pointer to store address of the next node (0 - last node). Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.

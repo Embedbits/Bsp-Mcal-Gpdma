@@ -524,7 +524,7 @@ void It_Gpdma_Init_DefaultPorts_MemToMem_PortsReadBack( void )
 /**
  * \brief   Gpdma_Init() on target rejects invalid configurations.
  *
- * \details Calls Gpdma_Init() with NULL configuration, without transfer list and
+ * \details Calls Gpdma_Init() with GPDMA_NULL_PTR configuration, without transfer list and
  *          with invalid channel.
  *
  * \par Expected results

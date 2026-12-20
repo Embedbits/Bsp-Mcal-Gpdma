@@ -46,6 +46,9 @@
  *  (ongoing single / burst transfer is finished first) */
 #define GPDMA_SUSPEND_TIMEOUT_RAW     ( 10000u )
 
+/** Alignment of the addresses of the transfer list in bytes */
+#define GPDMA_LIST_ADDR_ALIGNMENT     ( 4u )
+
 /** Channel interrupt enable bits (CCR) - same bit positions as the event flags (CSR) */
 #define GPDMA_CHANNEL_IRQ_MASK        ( DMA_CCR_TCIE  | DMA_CCR_HTIE   | DMA_CCR_DTEIE | DMA_CCR_ULEIE | \
                                         DMA_CCR_USEIE | DMA_CCR_SUSPIE | DMA_CCR_TOIE                     )
@@ -88,7 +91,7 @@
  *  \ref DMA_HT_IRQ_FLAG for half transfer flag
  *  \ref DMA_TE_IRQ_FLAG for transfer error flag
  */
-#define GPDMA_GET_ACTIVE_IRQ_FLAG(DMAx, CHANNEL, FLAG)    ( READ_BIT( DMAx->MISR, ( 0x01 << ( ( CHANNEL * DMA_IRQ_MULTIPLIER ) + FLAG ) ) ) )
+#define GPDMA_GET_ACTIVE_IRQ_FLAG(DMAx, CHANNEL, FLAG)    ( READ_BIT( (DMAx)->MISR, ( 0x01u << ( ( (CHANNEL) * DMA_IRQ_MULTIPLIER ) + (FLAG) ) ) ) )
 
 /**
  * \brief Macro clearing interrupt status flag.
@@ -106,20 +109,20 @@
  *  \ref DMA_HT_IRQ_FLAG for half transfer flag
  *  \ref DMA_TE_IRQ_FLAG for transfer error flag
  */
-#define GPDMA_CLEAR_ACTIVE_IRQ_FLAG(DMAx, CHANNEL, FLAG)  ( CLEAR_BIT( DMAx->MISR, ( 0x01 << ( ( CHANNEL * DMA_IRQ_MULTIPLIER ) + FLAG ) ) ) )
+#define GPDMA_CLEAR_ACTIVE_IRQ_FLAG(DMAx, CHANNEL, FLAG)  ( CLEAR_BIT( (DMAx)->MISR, ( 0x01u << ( ( (CHANNEL) * DMA_IRQ_MULTIPLIER ) + (FLAG) ) ) ) )
 
 
 /* ============================== TYPEDEFS ================================== */
 
 /** Type of ISR callback function */
-typedef void (*gpdma_NvicIsrCallback)( void );
+typedef void (*gpdma_NvicIsrCallback_t)( void );
 
 
 /** Link register update flag state type (LL "IsEnabled" result) */
 typedef uint32_t gpdma_LinkUpdateState_t;
 
 /** Type of LL function reading link register update flag state */
-typedef gpdma_LinkUpdateState_t (*gpdma_LinkUpdateGetter)( const DMA_TypeDef *DMAx, uint32_t Channel );
+typedef gpdma_LinkUpdateState_t (*gpdma_LinkUpdateGetter_t)( const DMA_TypeDef *dmaReg, uint32_t channel );
 
 /** Link register (CxLLR) update flags */
 typedef enum
@@ -139,7 +142,7 @@ typedef enum
 typedef struct
 {
     gpdma_XferLinkReg_t    UpdateMask; /**< Update flag bit in CxLLR */
-    gpdma_LinkUpdateGetter IsEnabled;  /**< LL function reading the flag */
+    gpdma_LinkUpdateGetter_t IsEnabled;  /**< LL function reading the flag */
 }   gpdma_XferLinkUpdate_t;
 
 
@@ -149,18 +152,18 @@ typedef struct
     volatile gpdma_ChannelId_t      ChannelId;         /**< GPDMA channel ID. */
     volatile gpdma_XferListLock_t   TransferLockState; /**< Transfer list lock mode (specifies if user can add another transfers or not) */
     volatile gpdma_TransfersCount_t XferCount;         /**< Count of transfer to be configured. */
-    volatile gpdma_DataAddr_t       FirstXferListAddr __attribute__((aligned(4))); /**< Address of first Xfer list. */
-    volatile gpdma_DataAddr_t       LastXferListAddr __attribute__((aligned(4)));  /**< Address of last Xfer list. */
+    volatile gpdma_DataAddr_t       FirstXferListAddr __attribute__((aligned( GPDMA_LIST_ADDR_ALIGNMENT ))); /**< Address of first Xfer list. */
+    volatile gpdma_DataAddr_t       LastXferListAddr __attribute__((aligned( GPDMA_LIST_ADDR_ALIGNMENT )));  /**< Address of last Xfer list. */
 }   gpdma_TransferRuntime_t;
 
 
 /** \brief Structure type used for storing Interrupt Status Routine (ISR) callback's */
 typedef struct
 {
-    gpdma_ChannelId_t     ChannelId;                /**< Channel identification       */
-    gpdma_IsrCallback    *TransferCompleteCallback; /**< Transfer complete callback   */
-    gpdma_IsrCallback    *HalfTransferCallback;     /**< Half transfer callback       */
-    gpdma_IsrErrCallback *ErrorCallback;            /**< Transfer error callback      */
+    gpdma_ChannelId_t       ChannelId;                /**< Channel identification       */
+    gpdma_IsrCallback_t    *TransferCompleteCallback; /**< Transfer complete callback   */
+    gpdma_IsrCallback_t    *HalfTransferCallback;     /**< Half transfer callback       */
+    gpdma_IsrErrCallback_t *ErrorCallback;            /**< Transfer error callback      */
 }   gpdma_IsrCallbacks_t;
 
 
@@ -171,7 +174,7 @@ typedef struct
     gpdma_ChannelType_t   ChannelTypeSupport; /**< Supported channel transfer style                     */
     nvic_PeriphIrqList_t  NvicChannelIrq;     /**< Channel interrupt identification used by NVIC module */
     uint32_t              ChannelReg;         /**< Channel identification used for register operations  */
-    gpdma_NvicIsrCallback ChannelIsrHandler;  /**< Channel Interrupt Status Routine (ISR) handler       */
+    gpdma_NvicIsrCallback_t ChannelIsrHandler;  /**< Channel Interrupt Status Routine (ISR) handler       */
 }   gpdma_ChannelsConfig_t;
 
 /** \brief Structure type used by DMA configuration array */
@@ -420,7 +423,7 @@ gpdma_ModuleVersion_t Gpdma_Get_ModuleVersion( void )
 /**
  * \brief Fills GPDMA channel configuration structure with default values.
  *
- * \param configStruct [out]: Pointer to store GPDMA channel configuration. Must not be NULL.
+ * \param configStruct [out]: Pointer to store GPDMA channel configuration. Must not be GPDMA_NULL_PTR.
  *
  * \return State of request execution. Returns \ref GPDMA_REQUEST_OK if request was
  *         success, otherwise returns \ref GPDMA_REQUEST_ERROR.
@@ -583,7 +586,7 @@ gpdma_RequestState_t Gpdma_Init( gpdma_ConfigStruct_t * const configStruct )
                     /* Configure NVIC and GPDMA module inter-connection */
                     nvic_RequestState_t nvicRetState = NVIC_REQUEST_ERROR;
 
-                    gpdma_NvicIsrCallback isrCallback = gpdma_PeriphConf[ configStruct->PeriphId ].ChannelsConfig[ configStruct->ChannelId ].ChannelIsrHandler;
+                    gpdma_NvicIsrCallback_t isrCallback = gpdma_PeriphConf[ configStruct->PeriphId ].ChannelsConfig[ configStruct->ChannelId ].ChannelIsrHandler;
 
                     nvic_PeriphIrqList_t nvicIrqId = gpdma_PeriphConf[ configStruct->PeriphId ].ChannelsConfig[ configStruct->ChannelId ].NvicChannelIrq;
 
@@ -668,14 +671,16 @@ gpdma_RequestState_t Gpdma_Init( gpdma_ConfigStruct_t * const configStruct )
                 /* Configure transfer error interrupt handling */
                 if( GPDMA_REQUEST_OK == status )
                 {
+                    const uint32_t errorMask = (uint32_t)configStruct->ErrorMask;
+
                     if( GPDMA_NULL_PTR != configStruct->ErrorIsr )
                     {
                         status = Gpdma_Set_ErrorIsrHandler( configStruct->PeriphId,
                                                             configStruct->ChannelId,
                                                             configStruct->ErrorIsr );
 
-                        if( ( GPDMA_REQUEST_OK     == status                                             ) &&
-                            ( GPDMA_ERROR_TRANSFER == ( GPDMA_ERROR_TRANSFER & configStruct->ErrorMask ) )    )
+                        if( ( GPDMA_REQUEST_OK == status                                         ) &&
+                            ( 0u               != ( (uint32_t)GPDMA_ERROR_TRANSFER & errorMask ) )    )
                         {
                             status = Gpdma_Set_TransferErrorIrqActive( configStruct->PeriphId,
                                                                        configStruct->ChannelId );
@@ -685,8 +690,8 @@ gpdma_RequestState_t Gpdma_Init( gpdma_ConfigStruct_t * const configStruct )
                             /* Error during initialization process */
                         }
 
-                        if( ( GPDMA_REQUEST_OK          == status                                                  ) &&
-                            ( GPDMA_ERROR_CONFIG_UPDATE == ( GPDMA_ERROR_CONFIG_UPDATE & configStruct->ErrorMask ) )    )
+                        if( ( GPDMA_REQUEST_OK == status                                              ) &&
+                            ( 0u               != ( (uint32_t)GPDMA_ERROR_CONFIG_UPDATE & errorMask ) )    )
                         {
                             status = Gpdma_Set_ConfigUpdateErrorIrqActive( configStruct->PeriphId,
                                                                            configStruct->ChannelId );
@@ -696,8 +701,8 @@ gpdma_RequestState_t Gpdma_Init( gpdma_ConfigStruct_t * const configStruct )
                             /* Error during initialization process */
                         }
 
-                        if( ( GPDMA_REQUEST_OK         == status                                                 ) &&
-                            ( GPDMA_ERROR_CONFIG_ERROR == ( GPDMA_ERROR_CONFIG_ERROR & configStruct->ErrorMask ) )    )
+                        if( ( GPDMA_REQUEST_OK == status                                             ) &&
+                            ( 0u               != ( (uint32_t)GPDMA_ERROR_CONFIG_ERROR & errorMask ) )    )
                         {
                             status = Gpdma_Set_ConfigErrorIrqActive( configStruct->PeriphId,
                                                                      configStruct->ChannelId );
@@ -707,8 +712,8 @@ gpdma_RequestState_t Gpdma_Init( gpdma_ConfigStruct_t * const configStruct )
                             /* Error during initialization process */
                         }
 
-                        if( ( GPDMA_REQUEST_OK         == status                                                 ) &&
-                            ( GPDMA_ERROR_TRIG_OVERRUN == ( GPDMA_ERROR_TRIG_OVERRUN & configStruct->ErrorMask ) )    )
+                        if( ( GPDMA_REQUEST_OK == status                                             ) &&
+                            ( 0u               != ( (uint32_t)GPDMA_ERROR_TRIG_OVERRUN & errorMask ) )    )
                         {
                             status = Gpdma_Set_TriggerOverrunIrqActive( configStruct->PeriphId,
                                                                         configStruct->ChannelId );
@@ -718,8 +723,8 @@ gpdma_RequestState_t Gpdma_Init( gpdma_ConfigStruct_t * const configStruct )
                             /* Error during initialization process */
                         }
 
-                        if( ( GPDMA_REQUEST_OK      == status                                              ) &&
-                            ( GPDMA_ERROR_SUSPENDED == ( GPDMA_ERROR_SUSPENDED & configStruct->ErrorMask ) )    )
+                        if( ( GPDMA_REQUEST_OK == status                                          ) &&
+                            ( 0u               != ( (uint32_t)GPDMA_ERROR_SUSPENDED & errorMask ) )    )
                         {
                             status = Gpdma_Set_SuspensionIrqActive( configStruct->PeriphId,
                                                                     configStruct->ChannelId );
@@ -4162,7 +4167,7 @@ gpdma_RequestState_t Gpdma_Set_TransferCompleteIrqInactive ( gpdma_PeriphId_t pe
  */
 gpdma_RequestState_t Gpdma_Set_TransferCompleteIsrHandler ( gpdma_PeriphId_t periphId,
                                                             gpdma_ChannelId_t channelId,
-                                                            gpdma_IsrCallback * const irqHandler )
+                                                            gpdma_IsrCallback_t * const irqHandler )
 {
     gpdma_RequestState_t status = GPDMA_REQUEST_ERROR;
 
@@ -4195,7 +4200,7 @@ gpdma_RequestState_t Gpdma_Set_TransferCompleteIsrHandler ( gpdma_PeriphId_t per
  */
 gpdma_RequestState_t Gpdma_Get_TransferCompleteIsrHandler ( gpdma_PeriphId_t periphId,
                                                             gpdma_ChannelId_t channelId,
-                                                            gpdma_IsrCallback ** const irqHandler )
+                                                            gpdma_IsrCallback_t ** const irqHandler )
 {
     gpdma_RequestState_t status = GPDMA_REQUEST_ERROR;
 
@@ -4290,7 +4295,7 @@ gpdma_RequestState_t Gpdma_Set_HalfTransferIrqInactive ( gpdma_PeriphId_t periph
  */
 gpdma_RequestState_t Gpdma_Set_HalfTransferIsrHandler ( gpdma_PeriphId_t periphId,
                                                         gpdma_ChannelId_t channelId,
-                                                        gpdma_IsrCallback * const irqHandler )
+                                                        gpdma_IsrCallback_t * const irqHandler )
 {
     gpdma_RequestState_t status = GPDMA_REQUEST_ERROR;
 
@@ -4323,7 +4328,7 @@ gpdma_RequestState_t Gpdma_Set_HalfTransferIsrHandler ( gpdma_PeriphId_t periphI
  */
 gpdma_RequestState_t Gpdma_Get_HalfTransferIsrHandler ( gpdma_PeriphId_t periphId,
                                                         gpdma_ChannelId_t channelId,
-                                                        gpdma_IsrCallback ** const irqHandler )
+                                                        gpdma_IsrCallback_t ** const irqHandler )
 {
     gpdma_RequestState_t status = GPDMA_REQUEST_ERROR;
 
@@ -4418,7 +4423,7 @@ gpdma_RequestState_t Gpdma_Set_TransferErrorIrqInactive ( gpdma_PeriphId_t perip
  */
 gpdma_RequestState_t Gpdma_Set_ErrorIsrHandler ( gpdma_PeriphId_t periphId,
                                                  gpdma_ChannelId_t channelId,
-                                                 gpdma_IsrErrCallback * const irqHandler )
+                                                 gpdma_IsrErrCallback_t * const irqHandler )
 {
     gpdma_RequestState_t status = GPDMA_REQUEST_ERROR;
 
@@ -4451,7 +4456,7 @@ gpdma_RequestState_t Gpdma_Set_ErrorIsrHandler ( gpdma_PeriphId_t periphId,
  */
 gpdma_RequestState_t Gpdma_Get_ErrorIsrHandler ( gpdma_PeriphId_t periphId,
                                                  gpdma_ChannelId_t channelId,
-                                                 gpdma_IsrErrCallback ** const irqHandler )
+                                                 gpdma_IsrErrCallback_t ** const irqHandler )
 {
     gpdma_RequestState_t status = GPDMA_REQUEST_ERROR;
 
@@ -4916,8 +4921,8 @@ static gpdma_RequestState_t Gpdma_Check_XferListRegion( gpdma_DataAddr_t baseAdd
  */
 static inline void Gpdma_GlobalIsrHandler( gpdma_PeriphId_t periphId, gpdma_ChannelId_t channelId )
 {
-    uint32_t dma_base_addr = (uint32_t)gpdma_PeriphConf[ periphId ].DmaReg;
-    const DMA_Channel_TypeDef * const channelReg = (DMA_Channel_TypeDef *)(dma_base_addr + LL_DMA_CH_OFFSET_TAB[gpdma_PeriphConf[ periphId ].ChannelsConfig[ channelId ].ChannelReg] );
+    uint32_t dmaBaseAddr = (uint32_t)gpdma_PeriphConf[ periphId ].DmaReg;
+    const DMA_Channel_TypeDef * const channelReg = (DMA_Channel_TypeDef *)(dmaBaseAddr + LL_DMA_CH_OFFSET_TAB[gpdma_PeriphConf[ periphId ].ChannelsConfig[ channelId ].ChannelReg] );
 
     /* Only flags of enabled interrupt sources are handled (CSR flags and CCR interrupt enables
      * share bit positions) - e.g. SUSPF set by channel deactivation is not an error when the
